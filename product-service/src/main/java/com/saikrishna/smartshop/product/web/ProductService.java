@@ -10,10 +10,12 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 
 /**
- * Product CRUD. Every write also updates the vector index. If the embedding model is down the product is
- * still saved (the catalogue must not depend on AI); run POST /api/products/reindex later to catch up.
+ * Product CRUD. Every write also updates the vector index, after the DB commit. If the embedding model is down
+ * the product is still saved (the catalogue must not depend on AI); run POST /api/products/reindex to catch up.
  */
 @Service
 public class ProductService {
@@ -45,7 +47,7 @@ public class ProductService {
     public ProductView create(ProductRequest r) {
         Product p = products.save(new Product(r.name(), r.brand(), r.category(), r.description(), r.price(),
                 r.stock(), r.rating()));
-        safeIndex(p);
+        afterCommit(() -> safeIndex(p));
         return p.toView();
     }
 
@@ -53,7 +55,7 @@ public class ProductService {
     public ProductView update(Long id, ProductRequest r) {
         Product p = find(id);
         p.update(r.name(), r.brand(), r.category(), r.description(), r.price(), r.stock(), r.rating());
-        safeIndex(p);
+        afterCommit(() -> safeIndex(p));
         return p.toView();
     }
 
@@ -61,16 +63,39 @@ public class ProductService {
     public void delete(Long id) {
         Product p = find(id);
         products.delete(p);
-        try {
-            indexer.remove(id);
-        } catch (RuntimeException e) {
-            log.warn("Could not remove embedding for product {}: {}", id, e.getMessage());
-        }
+        afterCommit(() -> {
+            try {
+                indexer.remove(id);
+            } catch (RuntimeException e) {
+                log.warn("Could not remove embedding for product {}: {}", id, e.getMessage());
+            }
+        });
     }
 
-    @Transactional(readOnly = true)
+    /**
+     * Not transactional on purpose: embedding 30+ products takes seconds, and the vector store writes through
+     * the same DataSource, so it must not run inside a (read-only) database transaction.
+     */
     public int reindexAll() {
         return indexer.indexAll(products.findAll());
+    }
+
+    /**
+     * Runs the embedding work only after the product row is committed. Two reasons:
+     * the slow embedding call does not hold a DB connection/transaction open, and a vector-store error
+     * can never roll back (or poison) the product transaction.
+     */
+    private static void afterCommit(Runnable action) {
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    action.run();
+                }
+            });
+        } else {
+            action.run();
+        }
     }
 
     private Product find(Long id) {

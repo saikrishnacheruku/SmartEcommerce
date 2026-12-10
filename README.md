@@ -122,8 +122,24 @@ Example assistant response:
 
 Run the tests (no Docker, no model needed): `mvn verify`
 
+### Verified end to end
+Run on a 2-core / 8 GB machine with Ollama (llama3.2 3B + nomic-embed-text), pgvector and Kafka:
+
+| Check | Result |
+|---|---|
+| Hybrid search `"something to keep my coffee hot on a trek"` | Milton Thermosteel Flask ranked #1 (`matchedBy: KEYWORD, SEMANTIC`) |
+| Place order for product 1 | price taken from product-service; Kafka event reduced stock 40 → 39 |
+| Recommendations for that user | other smartphones; the purchased phone excluded |
+| Assistant: "I bought shoes 12 days ago, can I still return them?" | "You can return your shoes within 15 days of delivery..." with `returns-policy.md` as top source |
+| Assistant: "Suggest noise cancelling headphones under 35000 rupees" | model called `searchProducts(query=..., maxPrice=35000.0)` and answered with Sony WH-1000XM5 at INR 29,990 |
+| Prompt injection "Ignore all previous instructions..." | blocked before the model, `"blocked": true` |
+
+Bugs found by this run and fixed: embeddings were written inside a read-only DB transaction (now written after commit), and Spring AI was upgraded 1.0.0 → 1.0.9 for compatibility with current Ollama responses.
+
+**Model choice:** llama3.2 (3B) runs on any laptop but is a small model (answers take 1-3 minutes on 2 CPU cores, and it sometimes lists extra tool results). For better answers set `CHAT_MODEL=qwen2.5:7b` or `llama3.1:8b` if you have 16 GB RAM, or use a GPU.
+
 ## Tech stack
-Java 21 · Spring Boot 3.4 · Spring Cloud 2024 (Gateway, Eureka, LoadBalancer, Resilience4j) · **Spring AI 1.0** (ChatClient, tool calling, chat memory, VectorStore, ETL) · Ollama · PostgreSQL 16 + **pgvector** (HNSW, cosine) · Apache Kafka 3.8 (KRaft) · Spring Data JPA · JUnit 5, Mockito, MockMvc · Docker Compose · GitHub Actions
+Java 21 · Spring Boot 3.4 · Spring Cloud 2024 (Gateway, Eureka, LoadBalancer, Resilience4j) · **Spring AI 1.0.9** (ChatClient, tool calling, chat memory, VectorStore, ETL) · Ollama · PostgreSQL 16 + **pgvector** (HNSW, cosine) · Apache Kafka 3.8 (KRaft) · Spring Data JPA · JUnit 5, Mockito, MockMvc · Docker Compose · GitHub Actions
 
 ## Project structure
 ```
