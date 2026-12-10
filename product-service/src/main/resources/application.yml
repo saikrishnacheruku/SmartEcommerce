@@ -1,0 +1,52 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: product-service
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/products}
+    username: ${DB_USER:smartshop}
+    password: ${DB_PASSWORD:smartshop}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP:localhost:9092}
+    consumer:
+      auto-offset-reset: earliest
+  ai:
+    model:
+      chat: none            # this service only needs embeddings
+    ollama:
+      base-url: ${OLLAMA_URL:http://localhost:11434}
+      embedding:
+        options:
+          model: ${EMBEDDING_MODEL:nomic-embed-text}
+      init:
+        pull-model-strategy: when_missing
+        timeout: 15m
+    vectorstore:
+      pgvector:
+        initialize-schema: true
+        table-name: product_embeddings
+        dimensions: 768       # nomic-embed-text output size
+        index-type: HNSW
+        distance-type: COSINE_DISTANCE
+
+app:
+  catalog:
+    seed: true
+    index-on-startup: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics

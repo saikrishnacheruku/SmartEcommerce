@@ -1,0 +1,317 @@
+[
+  {
+    "name": "Apple iPhone 15 (128 GB)",
+    "brand": "Apple",
+    "category": "Electronics",
+    "description": "6.1-inch Super Retina display, A16 Bionic chip, 48MP main camera, USB-C charging, all-day battery.",
+    "price": 69999,
+    "stock": 40,
+    "rating": 4.6
+  },
+  {
+    "name": "Samsung Galaxy S24 5G",
+    "brand": "Samsung",
+    "category": "Electronics",
+    "description": "Android flagship with 6.2-inch AMOLED 120Hz screen, Galaxy AI features, 50MP triple camera and 8GB RAM.",
+    "price": 64999,
+    "stock": 35,
+    "rating": 4.5
+  },
+  {
+    "name": "OnePlus Nord CE4 Lite",
+    "brand": "OnePlus",
+    "category": "Electronics",
+    "description": "Budget 5G smartphone with 5500mAh battery, 80W fast charging and a bright 120Hz AMOLED display.",
+    "price": 19999,
+    "stock": 80,
+    "rating": 4.3
+  },
+  {
+    "name": "Redmi 13 5G",
+    "brand": "Xiaomi",
+    "category": "Electronics",
+    "description": "Affordable 5G phone with 108MP camera, large 6.79-inch display and long battery life for students.",
+    "price": 12999,
+    "stock": 120,
+    "rating": 4.1
+  },
+  {
+    "name": "Lenovo IdeaPad Slim 3 Laptop",
+    "brand": "Lenovo",
+    "category": "Computers",
+    "description": "15.6-inch FHD laptop, Intel Core i5 13th gen, 16GB RAM, 512GB SSD. Light and good for office work and coding.",
+    "price": 54990,
+    "stock": 25,
+    "rating": 4.4
+  },
+  {
+    "name": "Apple MacBook Air M2",
+    "brand": "Apple",
+    "category": "Computers",
+    "description": "13.6-inch Liquid Retina laptop with M2 chip, 8GB RAM, 256GB SSD, fanless and silent, 18-hour battery.",
+    "price": 89990,
+    "stock": 15,
+    "rating": 4.8
+  },
+  {
+    "name": "HP Victus Gaming Laptop",
+    "brand": "HP",
+    "category": "Computers",
+    "description": "Gaming laptop with RTX 4050 graphics, AMD Ryzen 7, 144Hz screen and backlit keyboard for games and video editing.",
+    "price": 72990,
+    "stock": 12,
+    "rating": 4.3
+  },
+  {
+    "name": "Logitech MX Master 3S Mouse",
+    "brand": "Logitech",
+    "category": "Computers",
+    "description": "Ergonomic wireless mouse with quiet clicks, 8K DPI sensor and multi-device support. Ideal for developers.",
+    "price": 9495,
+    "stock": 60,
+    "rating": 4.7
+  },
+  {
+    "name": "Keychron K2 Mechanical Keyboard",
+    "brand": "Keychron",
+    "category": "Computers",
+    "description": "Compact 75% wireless mechanical keyboard with hot-swappable brown switches, Bluetooth and USB-C, Mac and Windows.",
+    "price": 7999,
+    "stock": 45,
+    "rating": 4.6
+  },
+  {
+    "name": "Dell 27-inch 4K Monitor",
+    "brand": "Dell",
+    "category": "Computers",
+    "description": "27-inch 4K UHD IPS monitor with USB-C, height-adjustable stand and accurate colors for work from home.",
+    "price": 28999,
+    "stock": 20,
+    "rating": 4.5
+  },
+  {
+    "name": "Sony WH-1000XM5 Headphones",
+    "brand": "Sony",
+    "category": "Audio",
+    "description": "Wireless over-ear headphones with industry-leading noise cancellation, 30-hour battery and clear calls.",
+    "price": 29990,
+    "stock": 30,
+    "rating": 4.7
+  },
+  {
+    "name": "boAt Airdopes 141 Earbuds",
+    "brand": "boAt",
+    "category": "Audio",
+    "description": "Budget true wireless earbuds with 42-hour playback, low-latency gaming mode and IPX4 sweat resistance.",
+    "price": 1299,
+    "stock": 300,
+    "rating": 4.0
+  },
+  {
+    "name": "JBL Flip 6 Bluetooth Speaker",
+    "brand": "JBL",
+    "category": "Audio",
+    "description": "Portable waterproof Bluetooth speaker with powerful bass, 12-hour battery. Great for trips and parties.",
+    "price": 9999,
+    "stock": 50,
+    "rating": 4.6
+  },
+  {
+    "name": "Amazfit GTS 4 Mini Smartwatch",
+    "brand": "Amazfit",
+    "category": "Wearables",
+    "description": "Lightweight smartwatch with AMOLED screen, heart rate, SpO2, sleep tracking, GPS and 15-day battery.",
+    "price": 6999,
+    "stock": 70,
+    "rating": 4.2
+  },
+  {
+    "name": "Fitbit Charge 6 Fitness Band",
+    "brand": "Fitbit",
+    "category": "Wearables",
+    "description": "Fitness tracker with heart rate, stress tracking, built-in GPS and 7-day battery for running and gym.",
+    "price": 14999,
+    "stock": 40,
+    "rating": 4.3
+  },
+  {
+    "name": "Milton Thermosteel Flask 1L",
+    "brand": "Milton",
+    "category": "Home & Kitchen",
+    "description": "Stainless steel vacuum flask that keeps coffee and tea hot for 24 hours and drinks cold for 24 hours. Leak proof.",
+    "price": 899,
+    "stock": 200,
+    "rating": 4.5
+  },
+  {
+    "name": "Prestige Electric Kettle 1.5L",
+    "brand": "Prestige",
+    "category": "Home & Kitchen",
+    "description": "1.5 litre stainless steel electric kettle with auto shut-off. Boils water for tea, coffee and instant noodles quickly.",
+    "price": 1199,
+    "stock": 150,
+    "rating": 4.3
+  },
+  {
+    "name": "Philips Air Fryer HD9200",
+    "brand": "Philips",
+    "category": "Home & Kitchen",
+    "description": "4.1 litre air fryer that cooks crispy fries and snacks with up to 90 percent less oil. Easy to clean basket.",
+    "price": 7499,
+    "stock": 40,
+    "rating": 4.4
+  },
+  {
+    "name": "Nescafe Classic Coffee 200g",
+    "brand": "Nescafe",
+    "category": "Grocery",
+    "description": "Instant coffee powder jar with rich aroma. Makes about 100 cups of strong coffee.",
+    "price": 599,
+    "stock": 500,
+    "rating": 4.5
+  },
+  {
+    "name": "De'Longhi Espresso Coffee Machine",
+    "brand": "DeLonghi",
+    "category": "Home & Kitchen",
+    "description": "Manual espresso machine with milk frother for cappuccino and latte at home. 15 bar pump pressure.",
+    "price": 15990,
+    "stock": 15,
+    "rating": 4.4
+  },
+  {
+    "name": "Borosil Glass Lunch Box Set",
+    "brand": "Borosil",
+    "category": "Home & Kitchen",
+    "description": "Set of 3 microwave-safe borosilicate glass lunch boxes with insulated bag. Ideal for office lunch.",
+    "price": 1499,
+    "stock": 120,
+    "rating": 4.3
+  },
+  {
+    "name": "Wakefit Ergonomic Office Chair",
+    "brand": "Wakefit",
+    "category": "Furniture",
+    "description": "High-back mesh chair with lumbar support, adjustable armrests and headrest. For long hours of work from home.",
+    "price": 8999,
+    "stock": 30,
+    "rating": 4.2
+  },
+  {
+    "name": "Green Soul Standing Desk",
+    "brand": "Green Soul",
+    "category": "Furniture",
+    "description": "Electric height-adjustable standing desk with memory presets. Switch between sitting and standing while working.",
+    "price": 24999,
+    "stock": 10,
+    "rating": 4.3
+  },
+  {
+    "name": "Nike Revolution 7 Running Shoes",
+    "brand": "Nike",
+    "category": "Fashion",
+    "description": "Lightweight running shoes with soft foam cushioning and breathable mesh for daily runs and gym.",
+    "price": 3695,
+    "stock": 90,
+    "rating": 4.4
+  },
+  {
+    "name": "Adidas Ultraboost Light",
+    "brand": "Adidas",
+    "category": "Fashion",
+    "description": "Premium running shoes with responsive Boost cushioning for long-distance running and marathons.",
+    "price": 16999,
+    "stock": 25,
+    "rating": 4.6
+  },
+  {
+    "name": "Levi's 511 Slim Fit Jeans",
+    "brand": "Levi's",
+    "category": "Fashion",
+    "description": "Slim fit stretch denim jeans for men, everyday comfort, dark blue wash.",
+    "price": 2599,
+    "stock": 150,
+    "rating": 4.3
+  },
+  {
+    "name": "Wildcraft 45L Travel Backpack",
+    "brand": "Wildcraft",
+    "category": "Travel",
+    "description": "Durable 45 litre rucksack with rain cover and laptop sleeve. Good for trekking and weekend trips.",
+    "price": 2999,
+    "stock": 80,
+    "rating": 4.4
+  },
+  {
+    "name": "American Tourister Cabin Trolley",
+    "brand": "American Tourister",
+    "category": "Travel",
+    "description": "Lightweight hard-shell cabin luggage with 4 spinner wheels and TSA lock for flights.",
+    "price": 4499,
+    "stock": 60,
+    "rating": 4.3
+  },
+  {
+    "name": "Kindle Paperwhite",
+    "brand": "Amazon",
+    "category": "Books & E-readers",
+    "description": "6.8-inch glare-free e-reader with adjustable warm light, waterproof, weeks of battery. Read books anywhere.",
+    "price": 14999,
+    "stock": 35,
+    "rating": 4.7
+  },
+  {
+    "name": "Clean Code by Robert C. Martin",
+    "brand": "Pearson",
+    "category": "Books & E-readers",
+    "description": "Classic book on writing readable, maintainable code. Must-read for software developers.",
+    "price": 699,
+    "stock": 200,
+    "rating": 4.7
+  },
+  {
+    "name": "Designing Data-Intensive Applications",
+    "brand": "O'Reilly",
+    "category": "Books & E-readers",
+    "description": "Book by Martin Kleppmann on databases, distributed systems, Kafka-style logs and scalable system design.",
+    "price": 1899,
+    "stock": 100,
+    "rating": 4.9
+  },
+  {
+    "name": "Yoga Mat 6mm Anti-slip",
+    "brand": "Boldfit",
+    "category": "Sports & Fitness",
+    "description": "6mm thick anti-slip yoga mat with carry strap for yoga, stretching and home workouts.",
+    "price": 699,
+    "stock": 250,
+    "rating": 4.2
+  },
+  {
+    "name": "Adjustable Dumbbells 20kg Set",
+    "brand": "Kore",
+    "category": "Sports & Fitness",
+    "description": "Home gym dumbbell set with adjustable plates up to 20kg for strength training.",
+    "price": 2299,
+    "stock": 60,
+    "rating": 4.1
+  },
+  {
+    "name": "Mi Smart LED Bulb",
+    "brand": "Xiaomi",
+    "category": "Smart Home",
+    "description": "Wi-Fi smart bulb with 16 million colours, works with Alexa and Google Assistant, voice control.",
+    "price": 799,
+    "stock": 300,
+    "rating": 4.2
+  },
+  {
+    "name": "Amazon Echo Dot (5th Gen)",
+    "brand": "Amazon",
+    "category": "Smart Home",
+    "description": "Smart speaker with Alexa: play music, set alarms, control smart lights and ask questions by voice.",
+    "price": 5499,
+    "stock": 70,
+    "rating": 4.5
+  }
+]
